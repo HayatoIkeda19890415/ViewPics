@@ -14,7 +14,11 @@ namespace ViewPics
         private int currentListIndex = 0;
 
 
-        public Form1()
+        public Form1() : this(null)
+        {
+        }
+
+        public Form1(string imagePath)
         {
             InitializeComponent();
             this.WindowState = FormWindowState.Maximized;
@@ -27,6 +31,15 @@ namespace ViewPics
             this.Resize += new System.EventHandler(Form1_Resize);
             listCount = CountLines(listPath);
             favCount = CountLines(favPath);
+
+            if (!string.IsNullOrEmpty(imagePath) && File.Exists(imagePath))
+            {
+                string folder = Path.GetDirectoryName(Path.GetFullPath(imagePath));
+                folderpath.Text = folder;
+                LoadImageFiles(folder);
+                currentPageIndex = 0;
+                DisplayCurrentImage();
+            }
         }
 
         private void readDir_Click(object sender, System.EventArgs e)
